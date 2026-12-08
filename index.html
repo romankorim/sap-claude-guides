@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAP and Claude guides by Roman Korim</title>
+<meta name="description" content="Four free step-by-step guides: your own SAP ECC IDES sandbox, Claude agents connected to it, a finance report and a product costing agent.">
+<style>
+:root{--bg:#f7f5f0;--card:#fffdf9;--fg:#1b1a17;--muted:#6a665d;--line:#dcd7cb;--accent:#b4441f;--accent-fg:#fffdf9}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--card:#201f1b;--fg:#ece9e1;--muted:#a39e92;--line:#383630;--accent:#e58a63;--accent-fg:#1b1a17;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+.kicker{font:600 12px/1 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:19px;color:var(--muted);margin:0 0 8px;max-width:60ch}
+.by{font:15px/1.4 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted);margin:18px 0 36px} .by a{color:var(--fg)}
+.card{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:0 0 16px}
+.num{font:700 30px/1 Georgia,serif;color:var(--accent);min-width:44px}
+.body{min-width:0} h2{font-size:22px;line-height:1.25;margin:0 0 8px}
+.tag{font:600 11px/1 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 9px;vertical-align:middle;white-space:nowrap}
+.card p{margin:0 0 10px} .meta{font:14px/1.4 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted)}
+.btn{display:inline-block;font:600 15px/1 -apple-system,"Segoe UI",Arial,sans-serif;background:var(--accent);color:var(--accent-fg);text-decoration:none;padding:12px 18px;border-radius:8px}
+h3{font-size:20px;margin:40px 0 10px} ul{padding-left:20px;margin:0 0 12px} li{margin:0 0 6px} a{color:var(--accent)}
+.note{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--muted);font-size:16px;margin:28px 0}
+footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:16px}
+@media (max-width:520px){.card{flex-direction:column;gap:8px;padding:18px}}
+</style></head><body><main>
+<p class="kicker">Free guides · SAP ECC sandbox · Claude</p>
+<h1>AI agents in SAP, step by step, in your own sandbox</h1>
+<p class="lead">Four guides from my videos. Each one is a build I did myself on SAP's IDES demo system, with the prompts, the errors I hit and what I would not do on a company system.</p>
+<p class="by">Roman Korim · AI &amp; SAP Architect · <a href="https://www.linkedin.com/in/romankorim">LinkedIn</a></p>
+<article class="card">
+<div class="num">01</div>
+<div class="body"><h2>Your own SAP ECC IDES sandbox on AWS <span class="tag">Start here</span></h2>
+<p>From an empty AWS account to the first SAP GUI logon in client 800, in eleven parts. With the pitfalls I hit and what it cost me.</p>
+<p class="meta">15 pages · October 2026</p>
+<a class="btn" href="guides/01-sap-ecc-ides-sandbox-on-aws.pdf">Download the PDF</a></div>
+</article><article class="card">
+<div class="num">02</div>
+<div class="body"><h2>Connect Claude agents to the sandbox</h2>
+<p>Claude Desktop with four agents (finance, purchasing, production, controlling) that read your SAP ECC sandbox and answer in plain language.</p>
+<p class="meta">4 pages · v3.0, 11 November 2026</p>
+<a class="btn" href="guides/02-connect-claude-agents-to-sap-ecc.pdf">Download the PDF</a></div>
+</article><article class="card">
+<div class="num">03</div>
+<div class="body"><h2>Build a finance report with Claude</h2>
+<p>One page with annual results, P&amp;L, balance sheet, profitability and cost centers of the demo company, read from SAP once and checked before it is shown.</p>
+<p class="meta">7 pages · v2.0, 12 November 2026</p>
+<a class="btn" href="guides/03-finance-report-from-sap-ecc.pdf">Download the PDF</a></div>
+</article><article class="card">
+<div class="num">04</div>
+<div class="body"><h2>Run a product cost roll-up with a Claude agent <span class="tag">New</span></h2>
+<p>The agent creates a costing run, sorts the error messages by cause, asks before it changes data and releases the new standard prices. Six steps with seven prompts.</p>
+<p class="meta">9 pages · v2.0, 9 December 2026</p>
+<a class="btn" href="guides/04-product-costing-agent-in-sap-ecc.pdf">Download the PDF</a></div>
+</article>
+<p class="note">The guides build on each other. Guide 1 gives you the sandbox, guide 2 connects Claude, guides 3 and 4 are what you can do with it.</p>
+<h3>Code and prompts</h3>
+<ul>
+<li><a href="code/Z_AI_CK_RUN.abap">Z_AI_CK_RUN.abap</a>, the function module from guide 4 that creates a costing run and starts its steps as background jobs.</li>
+<li><a href="prompts/04-product-costing-agent.md">The seven prompts of guide 4</a> as plain text.</li>
+</ul>
+<h3>Before you use any of this</h3>
+<ul>
+<li>Everything here was done in a personal sandbox with SAP's fictional IDES demo data.</li>
+<li>Read the last section of each guide before you think about a company system.</li>
+<li>Questions and corrections are welcome on LinkedIn.</li>
+</ul>
+<footer>SAP, SAP ECC, SAP GUI and the other SAP products named here are trademarks or registered trademarks of SAP SE. Claude is a trademark of Anthropic. AWS is a trademark of Amazon.com, Inc. or its affiliates. This is a personal learning project. It is not affiliated with, sponsored or endorsed by SAP, Anthropic or Amazon Web Services. The guides and the code come without warranty; you use them at your own risk. Guides © 2026 Roman Korim, free to share unchanged with credit. Code under the MIT licence.</footer>
+</main></body></html>
