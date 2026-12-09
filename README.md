@@ -21,7 +21,7 @@ Each build needs guides 1 and 2. The two builds do not depend on each other, so 
 
 | Build | What you get | Files |
 |---|---|---|
-| **Product costing agent** | The agent creates a costing run, sorts the error messages by cause, asks before it changes planning data, master data or prices, and releases the new standard prices. Six steps with seven prompts. From my video "Product Costing Agent in SAP". 9 pages, v2.0, 9 December 2026. | [Guide (PDF)](builds/product-costing-agent/product-costing-agent-guide.pdf) · [prompts](builds/product-costing-agent/prompts.md) · [Z_AI_CK_RUN.abap](builds/product-costing-agent/Z_AI_CK_RUN.abap) |
+| **Product costing agent** | The agent creates a costing run, sorts the error messages by cause, asks before it changes planning data, master data or prices, and releases the new standard prices. Six steps with seven prompts. From my video "Product Costing Agent in SAP". 9 pages, v2.0, 9 December 2026. | [Guide (PDF)](builds/product-costing-agent/product-costing-agent-guide.pdf) · [prompts](builds/product-costing-agent/prompts.txt) · [Z_AI_CK_RUN.abap](builds/product-costing-agent/Z_AI_CK_RUN.abap) |
 | **Finance report** | One page with annual results, P&L, balance sheet, profitability and cost centers of the demo company, read from SAP once and checked before it is shown (the ledger sums to zero and the balance sheet balances). Claude only reads here and writes nothing back to SAP. 7 pages, v2.0, 12 November 2026. | [Guide (PDF)](builds/finance-report/finance-report-guide.pdf) |
 
 `Z_AI_CK_RUN.abap` is the function module from step 2 of the costing guide. It creates a costing run and starts its steps as background jobs. Its code refuses any system other than ABA, client 800, plant 1000 and run names that start with ZAI.
