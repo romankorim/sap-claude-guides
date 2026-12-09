@@ -1,6 +1,6 @@
-# Prompts of guide 4, product costing agent
+# Prompts for the product costing agent
 
-Starting prompts for Claude Code with a connected SAP ECC IDES sandbox. Expect to answer questions and to correct it. The guide explains each step: [04-product-costing-agent-in-sap-ecc.pdf](../guides/04-product-costing-agent-in-sap-ecc.pdf).
+Starting prompts for Claude Code with a connected SAP ECC IDES sandbox. Expect to answer questions and to correct it. The guide explains each step: [product-costing-agent-guide.pdf](product-costing-agent-guide.pdf).
 
 ## Prompt 1, look first
 
