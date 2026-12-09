@@ -39,7 +39,7 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 </style></head><body><main>
 <p class="kicker">Free guides · SAP ECC sandbox · Claude</p>
 <h1>AI agents in SAP, step by step, in your own sandbox</h1>
-<p class="lead">Two setup guides that you do once, and one guide for each thing I built on that setup. Every guide is a build I did myself on SAP's IDES demo system, with the prompts, the errors I hit and what I would not do on a company system.</p>
+<p class="lead">Two setup guides that you do once, and one guide for each thing I built on that setup. Each guide shows how it works first and then how to set it up yourself, step by step. Every one is a build I did myself on SAP's IDES demo system, with the prompts, the errors I hit and what I would not do on a company system.</p>
 <p class="by">Roman Korim · AI &amp; SAP Architect · <a href="https://www.linkedin.com/in/romankorim">LinkedIn</a></p>
 <div class="path">
 <div><b>Guide 1</b>Get your own SAP sandbox</div><span>→</span>
@@ -58,13 +58,13 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 <div class="num">Guide 1</div>
 <div class="body"><h2>Your own SAP ECC IDES sandbox on AWS</h2>
 <p>From an empty AWS account to the first SAP GUI logon in client 800, in eleven parts. With the pitfalls I hit and what it cost me.</p>
-<p class="meta">15 pages · October 2026 · Skip it if you already have an SAP sandbox of your own.</p>
+<p class="meta">24 pages · v2.0, 10 December 2026 · Skip it if you already have an SAP sandbox of your own.</p>
 <a class="btn" href="setup/guide-1-sap-ecc-ides-sandbox-on-aws.pdf">Download guide 1 (PDF)</a></div>
 </article><article class="card">
 <div class="num">Guide 2</div>
 <div class="body"><h2>Connect Claude to the sandbox</h2>
-<p>Claude Desktop with four agents (finance, purchasing, production, controlling) that read your SAP ECC sandbox and answer in plain language.</p>
-<p class="meta">4 pages · v3.0, 11 November 2026 · Needs the sandbox from guide 1.</p>
+<p>Claude Desktop with four agents (finance, purchasing, production, controlling) that read your SAP ECC sandbox and answer in plain language. Seven steps and one prompt.</p>
+<p class="meta">15 pages · v4.0, 10 December 2026 · Needs the sandbox from guide 1.</p>
 <a class="btn" href="setup/guide-2-connect-claude-to-sap-ecc.pdf">Download guide 2 (PDF)</a></div>
 </article>
 
@@ -74,18 +74,18 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 <article class="card">
 <div class="num">Build</div>
 <div class="body"><h2>Product costing agent <span class="tag">New</span></h2>
-<p>The agent creates a costing run, sorts the error messages by cause, asks before it changes planning data, master data or prices, and releases the new standard prices. Six steps with seven prompts. From my video "Product Costing Agent in SAP".</p>
-<p class="meta">9 pages · v2.0, 9 December 2026</p>
+<p>How to build an agent that runs a product cost roll-up: what runs where, what you install in SAP, the rules the agent follows and the prompts to start from. Nine setup steps, with my own run as the example at the end. From my video "Product Costing Agent in SAP".</p>
+<p class="meta">23 pages · v4.0, 10 December 2026</p>
 <a class="btn" href="builds/product-costing-agent/product-costing-agent-guide.pdf">Download the guide (PDF)</a>
 <ul class="files">
-<li><a href="builds/product-costing-agent/prompts.txt">The seven prompts as plain text</a></li>
-<li><a href="builds/product-costing-agent/Z_AI_CK_RUN.abap">Z_AI_CK_RUN.abap</a>, the function module you install in step 2 of the guide</li>
+<li><a href="builds/product-costing-agent/prompts.txt">The prompts as plain text</a></li>
+<li><a href="builds/product-costing-agent/Z_AI_CK_RUN.abap">Z_AI_CK_RUN.abap</a>, the function module you install in setup step 6 of the guide</li>
 </ul></div>
 </article><article class="card">
 <div class="num">Build</div>
 <div class="body"><h2>Finance report</h2>
-<p>One page with annual results, P&amp;L, balance sheet, profitability and cost centers of the demo company, read from SAP once and checked before it is shown (the ledger sums to zero and the balance sheet balances). Claude only reads here and writes nothing back to SAP.</p>
-<p class="meta">7 pages · v2.0, 12 November 2026</p>
+<p>How to build one page with annual results, P&amp;L, balance sheet, profitability and cost centers of the demo company: seven steps, three prompts and what is inside. Claude reads SAP once, checks the data and writes nothing back.</p>
+<p class="meta">18 pages · v3.0, 10 December 2026</p>
 <a class="btn" href="builds/finance-report/finance-report-guide.pdf">Download the guide (PDF)</a></div>
 </article>
 

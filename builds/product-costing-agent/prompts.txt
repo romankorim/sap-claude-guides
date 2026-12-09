@@ -1,46 +1,59 @@
-# Prompts for the product costing agent
+Prompts for the product costing agent
 
-Starting prompts for Claude Code with a connected SAP ECC IDES sandbox. Expect to answer questions and to correct it. The guide explains each step: [product-costing-agent-guide.pdf](product-costing-agent-guide.pdf).
+Starting prompts for Claude Code with a connected SAP ECC IDES sandbox, in the order of the guide.
+Expect to answer questions and to correct it. The guide explains each step: product-costing-agent-guide.pdf
 
-## Prompt 1, look first
+Test prompt, setup step 1
+-------------------------
+Ping my SAP sandbox over RFC as ZAI_DEMO and show me the system ID and the release.
 
-```
+Prompt A, a workspace for the agent (setup step 3)
+--------------------------------------------------
+Write one Python helper for every SAP call in this project. Use the RFC bridge of my connector from guide 2. Take the host, the system number and the client from the connector's config file and the password from the macOS Keychain. Give it two identities: agent for ZAI_DEMO and setup for my admin user. Save every call as a numbered JSON file in the folder evidence, with the time, the SAP user, the function, the input, the error and the result.
+
+Prompt 1, look first (setup step 4)
+-----------------------------------
 Look at my SAP ECC sandbox, read only. Tell me the current materials management period of company code 1000, which costing runs exist and what is missing for a costing run dated today. Save every SAP call in a file.
-```
 
-## Prompt 2, create the run and cost it
+Prompt B, the tools for a costing run (setup step 7)
+----------------------------------------------------
+On top of the helper, write small tools for a costing run. Run one step through Z_AI_CK_RUN and wait for the job. Read the status of the run from KALS, KALM and KEKO. Read the message log from CMFP with the texts from T100. Read the itemization from CKIS and prices and stock from MBEW. Read tables in pieces of 500 rows. Keep where the run stands in the file build/state.json.
 
-```
+Prompt C, the rules (setup step 8)
+----------------------------------
+Write these rules into the instruction file of this project and repeat them back to me. Follow them in every session from now on.
+
+1. Read only until I say otherwise.
+2. One step of the run per call. Stop if a step does not finish.
+3. Before every change to planning data, master data or prices, run SAP's own test or check call where the function has one, show me the values and wait for my yes.
+4. After every write, read the data back from SAP and compare it.
+5. Never mark or release without an explicit list of materials.
+6. Fix one cause at a time, then cost again.
+7. Leave info records, bills of material and routings to their owners. Write the question for them.
+8. Run names start with ZAI. Use a test name first.
+9. Save every call. Keep the state file current.
+10. After an interruption, read SAP first. Never repeat a write from the state file alone.
+
+Prompt 2, cost a test run (setup step 9)
+----------------------------------------
 Create a costing run for the pumps P-100 to P-109 in plant 1000 with costing variant PPC1 and today's date. Run selection, structure explosion and costing one step at a time as background jobs. Stop if a step does not finish.
-```
 
-## Prompt 3, sort the messages by cause
-
-```
+Prompt 3, sort the messages by cause
+------------------------------------
 Read the message log of the run and sort the messages by cause. For every cause tell me how many messages it explains, who owns it and what you could do about it, without changing anything yet.
-```
 
-## Prompt 4, fix one cause with approval
-
-```
+Prompt 4, fix one cause at a time
+---------------------------------
 Take the largest cause first. Run SAP's check for the change and show me the values you want to post. Post only after I write yes. Then read the data back from SAP, cost the run again and tell me what is left.
-```
 
-## Prompt 5, two checks of your own
-
-```
+Prompt 5, run two checks of your own
+------------------------------------
 Run two checks of your own. Compare every costed purchased part with its moving average price and list the ones that are far off. Then compare pumps with the same material cost and tell me where their activity cost differs. Do not change anything. Write the question for the buyer or for work scheduling.
-```
 
-## Prompt 6, release
-
-```
+Prompt 6, release in batches
+----------------------------
 List every material with its old and new standard price, the difference in percent and the stock value before and after. After my approval mark and release only the materials on the approved list. Then read the prices and the price change documents back from SAP.
-```
 
-## Prompt 7, result page
-
-```
+Prompt 7, build the page
+------------------------
 Build one page from the saved state of the run for a controller who was not there: the result in one sentence, the steps, the findings with owner and status, the open items and every SAP call. It must work without SAP.
-```
-
