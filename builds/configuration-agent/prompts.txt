@@ -1,0 +1,48 @@
+Prompts for the configuration agent
+
+Paste them into Claude Code one after another, in the order of the guide, always in the same folder.
+Copy only the text under the line. The guide explains every step: configuration-agent-guide.pdf
+None of these prompts lets Claude write to SAP. You type and save, Claude prepares and checks.
+
+Prompt A, the workspace (setup step 2)
+--------------------------------------
+Set up this folder for an SAP configuration agent. Keep the files that are here. Create the folders lists, recipes, plans and runs if they are missing, and a CLAUDE.md that says what each one is for. You ask, plan and check. I type and save in SAP. Never ask me for an SAP password.
+
+Prompt B, the rules (setup step 3)
+----------------------------------
+Write these rules into CLAUDE.md and repeat them back to me. Follow them in every session from now on.
+
+1. One activity at a time. Stop when one does not finish.
+2. Before I save, show me every value next to the model company and wait for my yes.
+3. My yes covers only the values you showed. If SAP wants to change more, stop.
+4. Ask me to check that the open entry is the right one and not its neighbour.
+5. After the save, compare the saved screen with the plan, field by field.
+6. SAP's message "Data was saved" does not prove the values. Only the saved screen does.
+7. Change only the new company, with codes that start with Z. Never change the model company or any other.
+8. Never tell me to release a transport request. That is a separate decision.
+9. Log every step: values, who said yes, SAP's message, the comparison.
+10. After an interruption, ask me what SAP shows now. Never repeat a save from the log alone.
+
+Prompt C, SAP's own lists (setup step 5)
+----------------------------------------
+Read the files in the folder lists. Tell me which SAP table each one comes from, how many rows it has and what is missing. From now on check every country, currency, calendar and code against these lists. If a value is not in a list, say so and propose the closest one. A new code must not be in the lists yet. For kinds of codes the lists do not cover, tell me which SAP screen to look at.
+
+Prompt D, one recipe per activity (setup step 6)
+------------------------------------------------
+Write one short recipe file per row of activities.csv, half a page each, all with the same headings: what it is for, transaction, menu path, what must exist first, how to enter it, fields with their length limits, what to compare after the save, how to undo it. Take the facts from activities.csv. Mark everything that is not in it as unverified.
+
+Prompt E, the interview (setup step 7)
+--------------------------------------
+Interview me about a new company. Ask one short question at a time, in plain words. You need the country, the currency, the legal name, the city, whether it has a site with stock, whether it sells, whether it buys on its own, and the first month to post. Check each answer against the lists. When something does not fit, or is valid but odd for the country, such as another country's calendar, say why and propose a value. Propose codes that start with Z and the other defaults yourself. At the end save every decision in the folder plans, with who made it and their exact words.
+
+Prompt F, the plan (setup step 8)
+---------------------------------
+Turn the interview into a plan with one table per activity. Order the activities by what each one needs. For every value show the field, the value of the model company 1710, the new value and its source: interview, derived, model or open. If the lists do not have a value of the model company, write "look up in SAP". Check the length limits. Warn me when an activity touches something other companies use. Leave out activities the company does not need and say why. Do not guess an open value. Save the plan in the folder plans and tell me how many activities, open values and warnings it has.
+
+Prompt 1, one activity (setup step 9)
+-------------------------------------
+Take the next activity of the plan. First ask me for values of the model company that are still missing. Then show me the transaction, how to enter it and a table with every value next to the model company, and wait for my yes. After that wait while I type it in and save. Then ask me for SAP's message and a picture of the saved entry. Compare it with the plan field by field, tell me what differs and log the result in the folder runs.
+
+Prompt 2, the document (setup step 10)
+--------------------------------------
+Write the configuration document from the plan, the log and the recipes. For every activity in the log: what it is for, the menu path, the transaction, each value next to the model company with the reason, SAP's message and the comparison. List everything else as open. Do not add anything that is not in these files.

@@ -1,6 +1,6 @@
 # SAP and Claude guides by Roman Korim
 
-Free step-by-step guides from my videos. Two setup guides that you do once, and one guide for each thing I built on that setup. Each guide shows how it works first and then how to set it up yourself, step by step. Every one is a build I did myself on SAP's IDES demo system, with the prompts, the errors I hit and what I would not do on a company system.
+Free step-by-step guides from my videos. Two setup guides that you do once, and one guide for each thing I built. Each guide shows how it works first and then how to set it up yourself, step by step. Every one comes from a build I did myself on a practice system, with the prompts, the errors I hit and what I would not do on a company system.
 
 ```
 Guide 1: get your own SAP sandbox  ->  Guide 2: connect Claude to it  ->  build the costing agent or the finance report
@@ -8,7 +8,7 @@ Guide 1: get your own SAP sandbox  ->  Guide 2: connect Claude to it  ->  build 
 
 ## Part 1: set up once (`setup/`)
 
-Both builds in part 2 run on this setup.
+The costing agent and the finance report in part 2 run on this setup.
 
 | Guide | What you get | PDF |
 |---|---|---|
@@ -17,10 +17,11 @@ Both builds in part 2 run on this setup.
 
 ## Part 2: then build one of these (`builds/`)
 
-Each build needs guides 1 and 2. The two builds do not depend on each other, so take them in any order.
+The configuration agent stands on its own, and you can try half of it without SAP. The costing agent and the finance report need guides 1 and 2. Take them in any order.
 
 | Build | What you get | Files |
 |---|---|---|
+| **Configuration agent** | How to build an agent that sets up a new company in SAP S/4HANA together with you. It asks, plans, compares and writes the document. You type and save. Ten steps from zero, every word explained, with practice lists for a first try without SAP. 31 pages, v2.0, 25 December 2026. | [Guide (PDF)](builds/configuration-agent/configuration-agent-guide.pdf) · [starter folder](builds/configuration-agent/configuration-agent.zip) · [prompts](builds/configuration-agent/prompts.txt) · [activities](builds/configuration-agent/activities.csv) |
 | **Product costing agent** | How to build an agent that runs a product cost roll-up: what runs where, what you install in SAP, the rules the agent follows and the prompts to start from. Nine setup steps, with my own run as the example at the end. From my video "Product Costing Agent in SAP". 23 pages, v4.0, 10 December 2026. | [Guide (PDF)](builds/product-costing-agent/product-costing-agent-guide.pdf) · [prompts](builds/product-costing-agent/prompts.txt) · [Z_AI_CK_RUN.abap](builds/product-costing-agent/Z_AI_CK_RUN.abap) |
 | **Finance report** | How to build one page with annual results, P&L, balance sheet, profitability and cost centers of the demo company: seven steps, three prompts and what is inside. Claude reads SAP once, checks the data and writes nothing back. 18 pages, v3.0, 10 December 2026. | [Guide (PDF)](builds/finance-report/finance-report-guide.pdf) |
 
@@ -28,13 +29,13 @@ Each build needs guides 1 and 2. The two builds do not depend on each other, so 
 
 ## Before you use any of this
 
-- Everything here was done in a personal sandbox with SAP's fictional IDES demo data.
+- Everything here was done in personal sandboxes with demo data: SAP's IDES system for the costing agent and the finance report, an S/4HANA trial for the configuration agent.
 - Read the last section of each guide before you think about a company system.
 - The costing agent asks before it writes because I instructed it to. SAP does not enforce that approval, so keep this build in a sandbox.
 - Questions and corrections: [Roman Korim on LinkedIn](https://www.linkedin.com/in/romankorim).
 
 ## Notice
 
-SAP, SAP ECC, SAP GUI and the other SAP products named here are trademarks or registered trademarks of SAP SE. Claude is a trademark of Anthropic. AWS is a trademark of Amazon.com, Inc. or its affiliates. This is a personal learning project. It is not affiliated with, sponsored or endorsed by SAP, Anthropic or Amazon Web Services. The guides and the code come without warranty; you use them at your own risk.
+SAP, SAP ECC, SAP S/4HANA, SAP GUI and the other SAP products named here are trademarks or registered trademarks of SAP SE. Claude is a trademark of Anthropic. AWS is a trademark of Amazon.com, Inc. or its affiliates. This is a personal learning project. It is not affiliated with, sponsored or endorsed by SAP, Anthropic or Amazon Web Services. The guides and the code come without warranty; you use them at your own risk.
 
 Guides © 2026 Roman Korim, free to share unchanged with credit. Code under the MIT licence, see [LICENSE](LICENSE).

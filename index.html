@@ -37,14 +37,18 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 .quick p{margin:0 0 6px}.quick p:last-child{margin:0}
 @media (max-width:520px){.path span{display:none}}
 </style></head><body><main>
-<p class="kicker">Free guides · SAP ECC sandbox · Claude</p>
+<p class="kicker">Free guides · SAP sandbox · Claude</p>
 <h1>AI agents in SAP, step by step, in your own sandbox</h1>
-<p class="lead">Two setup guides that you do once, and one guide for each thing I built on that setup. Each guide shows how it works first and then how to set it up yourself, step by step. Every one is a build I did myself on SAP's IDES demo system, with the prompts, the errors I hit and what I would not do on a company system.</p>
+<p class="lead">Two setup guides that you do once, and one guide for each thing I built. Each guide shows how it works first and then how to set it up yourself, step by step. Every one comes from a build I did myself on a practice system, with the prompts, the errors I hit and what I would not do on a company system.</p>
 <p class="by">Roman Korim · AI &amp; SAP Architect · <a href="https://www.linkedin.com/in/romankorim">LinkedIn</a></p>
 <div class="path">
 <div><b>Guide 1</b>Get your own SAP sandbox</div><span>→</span>
 <div><b>Guide 2</b>Connect Claude to it</div><span>→</span>
 <div><b>Then</b>Build the costing agent or the finance report</div>
+</div>
+<div class="quick">
+<p><strong>Here for the configuration agent from my video?</strong></p>
+<p>You need one PDF and one folder: the <a href="builds/configuration-agent/configuration-agent-guide.pdf">configuration guide</a> and the <a href="builds/configuration-agent/configuration-agent.zip">starter folder</a>. You do not need guides 1 and 2.</p>
 </div>
 <div class="quick">
 <p><strong>Here for the product costing agent from my video?</strong></p>
@@ -53,7 +57,7 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 
 <p class="sec">Part 1</p>
 <h2 class="sech">Set up once</h2>
-<p class="secp">Both builds in part 2 run on this setup.</p>
+<p class="secp">The costing agent and the finance report in part 2 run on this setup. The configuration agent does not need it.</p>
 <article class="card">
 <div class="num">Guide 1</div>
 <div class="body"><h2>Your own SAP ECC IDES sandbox on AWS</h2>
@@ -70,10 +74,21 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 
 <p class="sec">Part 2</p>
 <h2 class="sech">Then build one of these</h2>
-<p class="secp">Each build needs guides 1 and 2. The two builds do not depend on each other, so take them in any order.</p>
+<p class="secp">The configuration agent stands on its own, and you can try half of it without SAP. The costing agent and the finance report need guides 1 and 2. Take them in any order.</p>
 <article class="card">
 <div class="num">Build</div>
-<div class="body"><h2>Product costing agent <span class="tag">New</span></h2>
+<div class="body"><h2>Configuration agent <span class="tag">New</span></h2>
+<p>How to build an agent that sets up a new company in SAP S/4HANA together with you. It asks the questions, writes the plan, compares what you typed with the plan and writes the document. You type and save. Ten steps from zero, every word explained, with practice lists for a first try without SAP. From my video about the configuration agent.</p>
+<p class="meta">31 pages · v2.0, 25 December 2026</p>
+<a class="btn" href="builds/configuration-agent/configuration-agent-guide.pdf">Download the guide (PDF)</a>
+<ul class="files">
+<li><a href="builds/configuration-agent/configuration-agent.zip">configuration-agent.zip</a>, the folder you start with: prompts, activities and practice lists</li>
+<li><a href="builds/configuration-agent/prompts.txt">The prompts as plain text</a></li>
+<li><a href="builds/configuration-agent/activities.csv">activities.csv</a>, the 28 activities with transactions, fields and length limits</li>
+</ul></div>
+</article><article class="card">
+<div class="num">Build</div>
+<div class="body"><h2>Product costing agent</h2>
 <p>How to build an agent that runs a product cost roll-up: what runs where, what you install in SAP, the rules the agent follows and the prompts to start from. Nine setup steps, with my own run as the example at the end. From my video "Product Costing Agent in SAP".</p>
 <p class="meta">23 pages · v4.0, 10 December 2026</p>
 <a class="btn" href="builds/product-costing-agent/product-costing-agent-guide.pdf">Download the guide (PDF)</a>
@@ -91,10 +106,10 @@ footer{font:13px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:var(--muted
 
 <h3>Before you use any of this</h3>
 <ul>
-<li>Everything here was done in a personal sandbox with SAP's fictional IDES demo data.</li>
+<li>Everything here was done in personal sandboxes with demo data: SAP's IDES system for the costing agent and the finance report, an S/4HANA trial for the configuration agent.</li>
 <li>Read the last section of each guide before you think about a company system.</li>
 <li>The costing agent asks before it writes because I instructed it to. SAP does not enforce that approval, so keep this build in a sandbox.</li>
 <li>Questions and corrections are welcome on LinkedIn.</li>
 </ul>
-<footer>SAP, SAP ECC, SAP GUI and the other SAP products named here are trademarks or registered trademarks of SAP SE. Claude is a trademark of Anthropic. AWS is a trademark of Amazon.com, Inc. or its affiliates. This is a personal learning project. It is not affiliated with, sponsored or endorsed by SAP, Anthropic or Amazon Web Services. The guides and the code come without warranty; you use them at your own risk. Guides © 2026 Roman Korim, free to share unchanged with credit. Code under the MIT licence.</footer>
+<footer>SAP, SAP ECC, SAP S/4HANA, SAP GUI and the other SAP products named here are trademarks or registered trademarks of SAP SE. Claude is a trademark of Anthropic. AWS is a trademark of Amazon.com, Inc. or its affiliates. This is a personal learning project. It is not affiliated with, sponsored or endorsed by SAP, Anthropic or Amazon Web Services. The guides and the code come without warranty; you use them at your own risk. Guides © 2026 Roman Korim, free to share unchanged with credit. Code under the MIT licence.</footer>
 </main></body></html>
