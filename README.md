@@ -32,7 +32,7 @@ The configuration agent stands on its own, and you can try half of it without SA
 - Everything here was done in personal sandboxes with demo data: SAP's IDES system for the costing agent and the finance report, an S/4HANA trial for the configuration agent.
 - Read the last section of each guide before you think about a company system.
 - The costing agent asks before it writes because I instructed it to. SAP does not enforce that approval, so keep this build in a sandbox.
-- Questions and corrections: [Roman Korim on LinkedIn](https://www.linkedin.com/in/romankorim).
+- Questions and corrections: [Roman Korim on LinkedIn](https://www.linkedin.com/in/romankorim). The videos are on [my YouTube channel](https://www.youtube.com/@RomanKorim?sub_confirmation=1).
 
 ## Notice
 
